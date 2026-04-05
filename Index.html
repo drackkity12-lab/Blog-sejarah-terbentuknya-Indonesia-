@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sejarah Indonesia</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+nav {
+    position: fixed;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.9);
+    padding: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1549692520-acc6669e2f0c') center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3em;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(50px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Section */
+section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Card */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    transition: 0.4s;
+    transform: translateY(50px);
+    opacity: 0;
+}
+
+.card.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#awal">Awal</a>
+<a href="#kerajaan">Kerajaan</a>
+<a href="#penjajahan">Penjajahan</a>
+<a href="#kemerdekaan">Kemerdekaan</a>
+</nav>
+
+<div class="hero">
+    <h1>Sejarah Terbentuknya Indonesia 🇮🇩</h1>
+</div>
+
+<section id="awal">
+    <div class="card">
+        <h2>🌍 Awal Mula Nusantara</h2>
+        <p>
+        Indonesia dulu dikenal sebagai Nusantara, wilayah yang terdiri dari ribuan pulau
+        dengan berbagai suku, budaya, dan bahasa. Letaknya yang strategis menjadikan
+        Nusantara pusat perdagangan dunia.
+        </p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Nusantara_map.jpg">
+    </div>
+</section>
+
+<section id="kerajaan">
+    <div class="card">
+        <h2>🏰 Masa Kerajaan</h2>
+        <p>
+        Sebelum penjajahan, Indonesia memiliki kerajaan besar seperti Sriwijaya dan Majapahit.
+        Kerajaan ini berjaya dalam perdagangan dan kekuasaan maritim.
+        </p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Borobudur-Nothwest-view.jpg">
+    </div>
+</section>
+
+<section id="penjajahan">
+    <div class="card">
+        <h2>⚔️ Masa Penjajahan</h2>
+        <p>
+        Bangsa Eropa seperti Portugis, Belanda, dan Jepang datang untuk menguasai sumber daya.
+        Penjajahan berlangsung ratusan tahun dan membawa penderitaan bagi rakyat Indonesia.
+        </p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Dutch_East_India_Company.png">
+    </div>
+</section>
+
+<section id="kemerdekaan">
+    <div class="card">
+        <h2>🇮🇩 Kemerdekaan</h2>
+        <p>
+        Pada 17 Agustus 1945, Soekarno dan Hatta memproklamasikan kemerdekaan Indonesia.
+        Ini menjadi awal berdirinya Negara Kesatuan Republik Indonesia.
+        </p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Proclamation_of_Indonesian_Independence.jpg">
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Sejarah Indonesia | Dibuat dengan 🔥</p>
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+    let triggerBottom = window.innerHeight * 0.85;
+
+    cards.forEach(card => {
+        let cardTop = card.getBoundingClientRect().top;
+
+        if(cardTop < triggerBottom) {
+            card.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
